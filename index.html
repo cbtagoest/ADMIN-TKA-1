@@ -1049,7 +1049,7 @@
 
       <div class="login-right-panel">
         <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
-        <div id="loginSchoolName" class="login-title">CBT SIMULASI TKA</div>
+        <div id="loginSchoolName" class="login-title">CBT PRO NUSANTARA</div>
         <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
         <form id="loginForm" onsubmit="handleLoginSubmit(event)">
@@ -1118,7 +1118,7 @@
           <i class="fa-solid fa-book"></i> Mata Pelajaran
         </button>
         <button class="nav-btn" data-tab="tabClasses" onclick="switchTeacherTab('tabClasses')">
-          <i class="fa-solid fa-door-open"></i> Data Kelas
+          <i class="fa-solid fa-door-open"></i> Data Lembaga
         </button>
         <button class="nav-btn" data-tab="tabStudents" onclick="switchTeacherTab('tabStudents')">
           <i class="fa-solid fa-user-graduate"></i> Data Siswa
@@ -1398,17 +1398,21 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 5: DATA KELAS ==================== -->
+        <!-- ==================== TAB 5: DATA LEMBAGA ==================== -->
         <section id="tabClasses" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
-              <h1>Data Lembaga Peserta</h1>
-              <p>Kelola daftar lembaga peserta Tryout TKA tingkat kecamatan.</p>
+              <h1>Data Lembaga</h1>
+              <p>Kelola daftar lembaga SD peserta Tryout TKA kelas VI.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-outline" onclick="downloadClassExcelTemplate()">
-                <i class="fa-solid fa-download"></i> Daftar Lembaga
+                <i class="fa-solid fa-download"></i> Template Excel Lembaga
               </button>
+              <label class="btn btn-success" style="cursor:pointer; margin:0;">
+                <i class="fa-solid fa-file-excel"></i> Impor Excel Lembaga
+                <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleImportClassesExcel(event)">
+              </label>
               <button class="btn btn-primary" onclick="openClassModal()">
                 <i class="fa-solid fa-plus"></i> Tambah Lembaga
               </button>
@@ -1420,8 +1424,6 @@
                 <thead>
                   <tr>
                     <th>Nama Lembaga</th>
-                    <th>Wilayah</th>
-                    <th>Keterangan</th>
                     <th>Jumlah Siswa</th>
                     <th>Aksi</th>
                   </tr>
@@ -1437,14 +1439,14 @@
           <div class="page-header">
             <div class="page-title">
               <h1>Manajemen Data Siswa</h1>
-              <p>Kelola peserta ujian secara manual atau impor massal menggunakan file Excel (.xlsx).</p>
+              <p>Kelola peserta Tryout TKA kelas VI berdasarkan lembaga masing-masing.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button class="btn btn-outline" onclick="downloadStudentExcelTemplate()">
-                <i class="fa-solid fa-file-arrow-down"></i> Template Siswa per Lembaga / Semua Lembaga
+              <button class="btn btn-outline" onclick="openStudentTemplateModal()">
+                <i class="fa-solid fa-file-arrow-down"></i> Download Template Excel Siswa
               </button>
               <label class="btn btn-success" style="cursor:pointer;">
-                <i class="fa-solid fa-file-excel"></i> Impor Excel Siswa (per lembaga / semua lembaga)
+                <i class="fa-solid fa-file-excel"></i> Impor File Excel (.xlsx)
                 <input type="file" id="excelStudentInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleImportStudentExcel(event)">
               </label>
               <button class="btn btn-primary" onclick="openStudentModal()">
@@ -1457,7 +1459,7 @@
             <div class="toolbar-filter">
               <input type="text" id="searchStudentInput" class="form-control" placeholder="Cari NIS, NISN, atau Nama Siswa..." oninput="renderStudentsTable()">
               <select id="filterStudentClass" class="form-control" onchange="renderStudentsTable()">
-                <option value="">-- Semua Lembaga --</option>
+                <option value="">-- Semua Kelas --</option>
               </select>
               <label style="display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:12.5px; cursor:pointer; padding:6px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:8px;">
                 <input type="checkbox" id="toggleShowStudentPassword" onchange="renderStudentsTable()"> Tampilkan Password
@@ -1751,7 +1753,7 @@
           <div class="card">
             <div class="admin-only-action" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:center;">
               <select id="filterExamClass" class="form-control" style="max-width:240px;" onchange="renderExamsTable()">
-                <option value="">-- Semua Lembaga --</option>
+                <option value="">-- Semua Kelas --</option>
               </select>
             </div>
             <div class="table-responsive">
@@ -1759,7 +1761,7 @@
                 <thead>
                   <tr>
                     <th>Nama Ujian & Mapel</th>
-                    <th>Kelas Peserta</th>
+                    <th>Lembaga Peserta</th>
                     <th>Jadwal Pelaksanaan</th>
                     <th>Durasi & Soal</th>
                     <th>Token</th>
@@ -1806,7 +1808,7 @@
                 <option value="">-- Pilih Ujian untuk Melihat Laporan --</option>
               </select>
               <select id="reportClassFilterSelect" class="form-control" style="min-width:170px;" onchange="applyReportClassFilter()">
-                <option value="">-- Semua Lembaga --</option>
+                <option value="">-- Semua Kelas --</option>
               </select>
               <button class="btn btn-primary" onclick="loadExamResultsAndAnalysis('RESULTS')">
                 <i class="fa-solid fa-magnifying-glass"></i> Tampilkan Laporan
@@ -2083,7 +2085,7 @@
                 <option value="">-- Semua Ujian --</option>
               </select>
               <select id="monitoringClassSelect" class="form-control" style="min-width:190px;" onchange="renderMonitoringTableFiltered()">
-                <option value="">-- Semua Lembaga --</option>
+                <option value="">-- Semua Kelas --</option>
               </select>
               <select id="monitoringRoomSelect" class="form-control" style="min-width:190px;" onchange="renderMonitoringTableFiltered()">
                 <option value="">-- Semua Ruang --</option>
@@ -2171,7 +2173,7 @@
           <div id="panePrintCards" class="print-hub-pane card hidden no-print">
             <div class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-id-card" style="color:var(--primary);"></i> Pengaturan Cetak Kartu Peserta Ujian</div>
             <div class="form-grid">
-              <div class="form-group"><label>Pilih Kelas</label><select id="printCardClassSelect" class="form-control"><option value="">-- Semua Lembaga --</option></select></div>
+              <div class="form-group"><label>Pilih Lembaga</label><select id="printCardClassSelect" class="form-control"><option value="">-- Semua Kelas --</option></select></div>
               <div class="form-group"><label>Link Ujian pada Kartu (Opsional)</label><input type="url" id="printCardExamUrl" class="form-control" placeholder="https://username.github.io/cbt-pro"></div>
               <div class="form-group"><label>Atau Ambil Link dari Jadwal Ujian</label><select id="printCardExamSelect" class="form-control"><option value="">-- Tidak menampilkan link --</option></select></div>
             </div>
@@ -2199,7 +2201,7 @@
             <div class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-clipboard-user" style="color:var(--success);"></i> Pengaturan Cetak Daftar Hadir</div>
             <div class="form-grid">
               <div class="form-group"><label>Pilih Jadwal Ujian</label><select id="printAttExamSelect" class="form-control"><option value="">-- Pilih Ujian --</option></select></div>
-              <div class="form-group"><label>Filter Kelas / Ruang</label><select id="printAttClassSelect" class="form-control"><option value="">-- Semua Lembaga --</option></select></div>
+              <div class="form-group"><label>Filter Kelas / Ruang</label><select id="printAttClassSelect" class="form-control"><option value="">-- Semua Kelas --</option></select></div>
             </div>
             <button class="btn btn-success" onclick="previewPrintAttendanceSheet()"><i class="fa-solid fa-eye"></i> Tampilkan Pratinjau Daftar Hadir</button>
           </div>
@@ -2998,7 +3000,7 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SD KECAMATAN NGANTANG';
+      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
       const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
@@ -3200,7 +3202,7 @@
       // Filter Kelas di Data Siswa
       const clsFilter = document.getElementById('filterStudentClass');
       const curClsVal = clsFilter.value;
-      clsFilter.innerHTML = '<option value="">-- Semua Lembaga --</option>' +
+      clsFilter.innerHTML = '<option value="">-- Semua Kelas --</option>' +
         STATE.master.classes.map(c => `<option value="${c.ClassID}">${escapeHtml(c.ClassName)} (Kelas ${escapeHtml(c.GradeLevel)})</option>`).join('');
       clsFilter.value = curClsVal;
 
@@ -3231,7 +3233,7 @@
       const monCls = document.getElementById('monitoringClassSelect');
       if (monCls) {
         const curMc = monCls.value;
-        monCls.innerHTML = '<option value="">-- Semua Lembaga --</option>' +
+        monCls.innerHTML = '<option value="">-- Semua Kelas --</option>' +
           STATE.master.classes.map(c => `<option value="${c.ClassID}">${escapeHtml(c.ClassName)}</option>`).join('');
         monCls.value = curMc;
       }
@@ -3527,47 +3529,33 @@
       }
     }
 
-    /* ================= CRUD 3: DATA KELAS ================= */
+    /* ================= CRUD 3: DATA LEMBAGA ================= */
     function renderClassesTable() {
       const tbody = document.getElementById('classesTableBody');
-      if (!STATE.master.classes.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;">Belum ada data lembaga.</td></tr>';
-        return;
-      }
+      if (!STATE.master.classes.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:20px;">Belum ada data lembaga.</td></tr>'; return; }
       tbody.innerHTML = STATE.master.classes.map(c => {
         const count = STATE.master.students.filter(st => String(st.ClassID) === String(c.ClassID)).length;
-        return `<tr><td><strong>${escapeHtml(c.ClassName)}</strong></td><td>SD</td><td>-</td>
-          <td><span class="badge badge-green">${count} Siswa</span></td>
-          <td><button class="btn btn-outline btn-sm" onclick="openClassModal('${c.ClassID}')"><i class="fa-solid fa-pen"></i></button>
+        return `<tr><td><strong>${escapeHtml(c.ClassName)}</strong></td><td><span class="badge badge-green">${count} Siswa</span></td><td>
+          <button class="btn btn-outline btn-sm" onclick="openClassModal('${c.ClassID}')"><i class="fa-solid fa-pen"></i></button>
           <button class="btn btn-danger btn-sm" onclick="confirmDeleteClass('${c.ClassID}', '${escapeHtml(c.ClassName)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       }).join('');
     }
-
-    function getClassMajorById(classId) { return ''; }
-
     function openClassModal(classId = '') {
-      const c = STATE.master.classes.find(x => x.ClassID === classId) || {};
-      const body = `<div class="form-group"><label>Nama Lembaga *</label>
-        <select id="mdlClsName" class="form-control">${INSTITUTION_NAMES.map(n => `<option value="${escapeHtml(n)}" ${String(c.ClassName||'')===n?'selected':''}>${escapeHtml(n)}</option>`).join('')}</select></div>`;
-      const footer = `<button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
-        <button class="btn btn-primary" onclick="submitClassModal('${classId}')"><i class="fa-solid fa-check"></i> Simpan Lembaga</button>`;
-      openUniversalModal(classId ? 'Edit Data Lembaga' : 'Tambah Lembaga', body, footer);
+      const c = STATE.master.classes.find(x => String(x.ClassID) === String(classId)) || {};
+      const body = `<div class="form-group"><label>Nama Lembaga *</label><input type="text" id="mdlClsName" class="form-control" value="${escapeHtml(c.ClassName || '')}" placeholder="Nama sekolah dasar" required></div>`;
+      const footer = `<button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button><button class="btn btn-primary" onclick="submitClassModal('${classId}')"><i class="fa-solid fa-check"></i> Simpan Lembaga</button>`;
+      openUniversalModal(classId ? 'Edit Data Lembaga' : 'Tambah Lembaga Baru', body, footer);
     }
-
     async function submitClassModal(classId) {
-      const payload = { ClassID: classId, ClassName: document.getElementById('mdlClsName').value, GradeLevel: 'SD', Major: '' };
-      const res = await callBackend('saveClass', [STATE.token, payload], 'Menyimpan lembaga...');
-      if (res.success) { showToast(res.message, 'success'); closeUniversalModal(); refreshTeacherData(); }
-      else showToast(res.message, 'error');
+      const name = document.getElementById('mdlClsName').value.trim();
+      if (!name) { showToast('Nama lembaga wajib diisi.','warning'); return; }
+      const res = await callBackend('saveClass', [STATE.token, {ClassID:classId, ClassName:name, GradeLevel:'6', Major:''}], 'Menyimpan data lembaga...');
+      if (res.success) { showToast(res.message,'success'); closeUniversalModal(); refreshTeacherData(); } else showToast(res.message,'error');
     }
-
     async function confirmDeleteClass(classId, name) {
       if (!confirm('Hapus lembaga "' + name + '"?')) return;
-      const res = await callBackend('deleteClass', [STATE.token, classId], 'Menghapus kelas...');
-      if (res.success) {
-        showToast(res.message, 'success');
-        refreshTeacherData();
-      }
+      const res = await callBackend('deleteClass', [STATE.token, classId], 'Menghapus lembaga...');
+      if (res.success) { showToast(res.message,'success'); refreshTeacherData(); }
     }
 
     /* ================= CRUD 4: DATA SISWA & IMPOR EXCEL ================= */
@@ -3615,12 +3603,12 @@
       const clsSel = document.getElementById('filterStudentClass');
       const clsId = clsSel ? clsSel.value : '';
       if (!clsId) {
-        showToast('Pilih satu lembaga terlebih dahulu pada dropdown filter lembaga di sebelah kiri.', 'warning');
+        showToast('Pilih satu kelas terlebih dahulu pada dropdown filter kelas di sebelah kiri.', 'warning');
         return;
       }
       const clsObj = STATE.master.classes.find(c => String(c.ClassID) === String(clsId));
       const clsName = clsObj ? clsObj.ClassName : clsId;
-      if (!confirm(`PERINGATAN: Hapus SELURUH siswa beserta akun loginnya pada lembaga "${clsName}"?`)) return;
+      if (!confirm(`PERINGATAN: Hapus SELURUH siswa beserta akun loginnya pada kelas "${clsName}"?`)) return;
       const res = await callBackend('deleteStudentsByClass', [STATE.token, clsId], 'Menghapus siswa kelas ' + clsName + '...');
       showToast((res && res.message) ? res.message : 'Selesai', (res && res.success) ? 'success' : 'error');
       if (res && res.success) refreshTeacherData();
@@ -3704,18 +3692,22 @@
       }
     }
 
-    const INSTITUTION_NAMES = ["SD NEGERI 1 MULYOREJO", "SD NEGERI 1 JOMBOK", "SD NEGERI 1 KAUMREJO", "SD NEGERI 1 BANJAREJO", "SD NEGERI 1 NGANTRU", "SD NEGERI 1 PAGERSARI", "SD NEGERI 1 PURWOREJO", "SD NEGERI 1 SIDODADI", "SD NEGERI 1 SUMBERAGUNG", "SD NEGERI 1 BANTUREJO", "SD NEGERI 1 TULUNGREJO", "SD NEGERI 2 BANJAREJO", "SD NEGERI 2 KAUMREJO", "SD NEGERI 2 MULYOREJO", "SD NEGERI 2 NGANTRU", "SD NEGERI 2 PAGERSARI", "SD NEGERI 2 SUMBERAGUNG", "SD NEGERI 2 TULUNGREJO", "SD NEGERI 2 WATUREJO", "SD NEGERI 2 PANDANSARI", "SD NEGERI 2 PURWOREJO", "SD NEGERI 2 SIDODADI", "SD NEGERI 3 BANJAREJO", "SD NEGERI 3 BANTUREJO", "SD NEGERI 3 JOMBOK", "SD NEGERI 3 MULYOREJO", "SD NEGERI 3 NGANTRU", "SD NEGERI 3 PANDANSARI", "SD NEGERI 3 PURWOREJO", "SD NEGERI 3 SUMBERAGUNG", "SD NEGERI 3 WATUREJO", "SD NEGERI 4 KAUMREJO", "SD NEGERI 4 PANDANSARI", "SD NEGERI 4 SIDODADI", "SD NEGERI 4 JOMBOK", "SDIT TANWIRUL AFKAR"];
-
+    function openStudentTemplateModal() {
+      const options = STATE.master.classes.map(c => `<option value="${escapeHtml(c.ClassID)}">${escapeHtml(c.ClassName)}</option>`).join('');
+      const body = `<div class="form-group"><label>Pilih Lembaga *</label><select id="studentTemplateInstitution" class="form-control"><option value="">-- Pilih Lembaga --</option>${options}</select></div><small>Template khusus lembaga terpilih. Isi data siswa pada baris kosong; kolom lembaga sudah terisi otomatis.</small>`;
+      const footer = `<button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button><button class="btn btn-primary" onclick="downloadStudentExcelTemplate()">Unduh Template</button>`;
+      openUniversalModal('Template Impor Siswa per Lembaga', body, footer);
+    }
     function downloadStudentExcelTemplate() {
-      const wb = XLSX.utils.book_new();
-      const headers = [{NISN:'',Nama:'',Lembaga:'',Username:'',Password:''}];
-      const allRows = INSTITUTION_NAMES.map(n => ({NISN:'',Nama:'',Lembaga:n,Username:'',Password:''}));
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(allRows), 'SEMUA_LEMBAGA');
-      INSTITUTION_NAMES.forEach((name) => {
-        const ws = XLSX.utils.json_to_sheet(headers);
-        XLSX.utils.book_append_sheet(wb, ws, name.slice(0,31));
-      });
-      XLSX.writeFile(wb, 'Template_Tryout_TKA_Siswa_36_Lembaga.xlsx');
+      const id = document.getElementById('studentTemplateInstitution')?.value;
+      const institution = STATE.master.classes.find(c => String(c.ClassID) === String(id));
+      if (!institution) { showToast('Pilih lembaga terlebih dahulu.','warning'); return; }
+      const rows = Array.from({length:50}, () => ({NIS:'', NISN:'', Nama:'', Lembaga:institution.ClassName, Username:'', Password:''}));
+      const ws = XLSX.utils.json_to_sheet(rows, {header:['NIS','NISN','Nama','Lembaga','Username','Password']});
+      ws['!cols'] = [{wch:18},{wch:18},{wch:32},{wch:36},{wch:22},{wch:22}];
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Siswa');
+      XLSX.writeFile(wb, 'Template_Siswa_' + institution.ClassName.replace(/[^a-z0-9]+/gi,'_') + '.xlsx');
+      closeUniversalModal();
     }
 
     function handleImportStudentExcel(event) {
@@ -3724,28 +3716,27 @@
       const reader = new FileReader();
       reader.onload = async (e) => {
         try {
-          const workbook = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
-          let jsonRows = [];
-          workbook.SheetNames.forEach(sheetName => {
-            const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {defval:''});
-            if (!rows.length) return;
-            const sheetIsAll = sheetName.toUpperCase() === 'SEMUA_LEMBAGA';
-            rows.forEach(row => {
-              if (!row.Lembaga && !row.lembaga && !sheetIsAll) {
-                const idx = parseInt(sheetName.replace(/^L/i,''),10)-1;
-                const exactName = INSTITUTION_NAMES.find(n => n.toUpperCase() === sheetName.toUpperCase());
-                if (exactName) row.Lembaga = exactName;
-                else if (INSTITUTION_NAMES[idx]) row.Lembaga = INSTITUTION_NAMES[idx];
-              }
-              if (Object.values(row).some(v => String(v).trim() !== '')) jsonRows.push(row);
-            });
-          });
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(firstSheet);
           event.target.value = '';
-          if (!jsonRows.length) { showToast('File Excel kosong atau format tidak sesuai.', 'error'); return; }
+
+          if (!jsonRows || jsonRows.length === 0) {
+            showToast('File Excel kosong atau format tidak sesuai.', 'error');
+            return;
+          }
+
           const res = await callBackend('importStudentsBatch', [STATE.token, jsonRows], 'Mengimpor ' + jsonRows.length + ' baris data siswa...');
-          if (res.success) { showToast(res.message, 'success'); refreshTeacherData(); }
-          else showToast(res.message, 'error');
-        } catch (err) { showToast('Gagal membaca file Excel: ' + err.message, 'error'); }
+          if (res.success) {
+            showToast(res.message, 'success');
+            refreshTeacherData();
+          } else {
+            showToast(res.message, 'error');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file Excel: ' + err.message, 'error');
+        }
       };
       reader.readAsArrayBuffer(file);
     }
@@ -4848,7 +4839,7 @@
         </div>
 
         <div class="form-group">
-          <label>Kelas Peserta Ujian *</label>
+          <label>Lembaga Peserta Ujian *</label>
           <div style="padding:10px; border:1px solid var(--border); border-radius:8px;">${clsChecks}</div>
         </div>
         <div id="examStudentSelectorWrapper" class="form-group hidden" style="background:#f8fafc; padding:12px; border:1px solid var(--border); border-radius:8px;">
@@ -5072,7 +5063,7 @@
       if (!sel) return;
       const prev = sel.value;
       const clsNames = Array.from(new Set((resultsList || []).map(r => String(r.ClassName || '').trim()).filter(Boolean))).sort();
-      sel.innerHTML = '<option value="">-- Semua Lembaga --</option>' + clsNames.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      sel.innerHTML = '<option value="">-- Semua Kelas --</option>' + clsNames.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       if (clsNames.includes(prev)) sel.value = prev;
     }
 
@@ -5415,7 +5406,7 @@
       const st = res.student;
       document.getElementById('studentProfileBadge').innerHTML = `<i class="fa-solid fa-user-graduate"></i> ${escapeHtml(st.FullName)} (${escapeHtml(st.ClassName)})`;
       document.getElementById('studentWelcomeTitle').textContent = `Selamat Datang, ${st.FullName}!`;
-      document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
+      document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Lembaga: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
 
       const container = document.getElementById('studentAvailableExamsContainer');
       const exams = res.availableExams || [];
@@ -7155,10 +7146,11 @@
     }
 
     function downloadClassExcelTemplate() {
-      const ws = XLSX.utils.json_to_sheet(INSTITUTION_NAMES.map((Nama_Lembaga, i) => ({No: i + 1, Nama_Lembaga})));
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Daftar_Lembaga');
-      XLSX.writeFile(wb, 'Daftar_36_Lembaga_Tryout_TKA.xlsx');
+      const rows = STATE.master.classes.map(c => ({Nama_Lembaga:c.ClassName}));
+      const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{Nama_Lembaga:''}]);
+      ws['!cols'] = [{wch:42}];
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Template_Lembaga');
+      XLSX.writeFile(wb, 'Template_Impor_Lembaga_TKA.xlsx');
     }
 
     async function handleImportClassesExcel(ev) {
@@ -7453,8 +7445,7 @@
           <table style="width:100%; font-size:11.5px; line-height:1.55;">
             <tr><td style="width:92px;">Nama Peserta</td><td>: <strong>${escapeHtml(st.FullName)}</strong></td></tr>
             <tr><td>NIS / NISN</td><td>: ${escapeHtml(st.NIS)} / ${escapeHtml(st.NISN || '-')}</td></tr>
-            <tr><td>Kelas</td><td>: <strong>${escapeHtml(st.ClassName)}</strong></td></tr>
-            ${getClassMajorById(st.ClassID) ? `<tr><td>Jurusan</td><td>: ${escapeHtml(getClassMajorById(st.ClassID))}</td></tr>` : ''}
+            <tr><td>Lembaga</td><td>: <strong>${escapeHtml(st.ClassName)}</strong></td></tr>
             <tr><td>Username</td><td>: <code style="font-weight:700;">${escapeHtml(st.Username)}</code></td></tr>
             <tr><td>Password</td><td>: <code style="font-weight:700;">${escapeHtml(displayPw)}</code></td></tr>
             ${cardUrl ? `<tr><td>Link Ujian</td><td>: <span style="word-break:break-all;">${escapeHtml(cardUrl)}</span></td></tr>` : ''}
@@ -9139,7 +9130,7 @@
       const eCls = document.getElementById('filterExamClass');
       if (eCls) {
         const prev = eCls.value;
-        eCls.innerHTML = '<option value="">-- Semua Lembaga --</option>' +
+        eCls.innerHTML = '<option value="">-- Semua Kelas --</option>' +
           (STATE.master.classes || []).map(c => `<option value="${c.ClassID}">${escapeHtml(c.ClassName)}</option>`).join('');
         eCls.value = prev;
       }
